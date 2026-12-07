@@ -8,10 +8,10 @@ require_once './includes/connect.php';
 require_once './includes/database.php';
 $data=array(
     'id'=>'1',
-    'name'=>'huy'
+    'name'=>'huy 111111'
 );
+update('groups',$data);
 
-insert('groups',$data);
 $module=_MODULES;
 $action=_ACTION;
 

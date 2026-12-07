@@ -34,3 +34,21 @@ function insert($table,$data){
     $rel=$stm->execute($data);
     return $rel;
 }
+
+//update du lieu
+function update($table,$data,$where=''){
+    global $conn;
+    //sql: update group set id=:id,name=:name where 
+    $update='';
+    foreach($data as $keys=>$values){
+        $update.=$keys.'=:'.$keys.',';
+    }
+    $update=trim($update,',');
+    if(!empty($where)){
+         $sql="update ".$table.' set  '.$update. 'where '. $where;
+    }else{
+         $sql="update ".$table.' set  '.$update;
+    }
+   $stm=$conn->prepare($sql);
+   return $stm->execute($data);
+}
