@@ -4,6 +4,14 @@ session_start();
 ob_start();
 require_once 'config.php';
 require_once 'modules/auth/login.php';
+require_once './includes/connect.php';
+require_once './includes/database.php';
+$data=array(
+    'id'=>'1',
+    'name'=>'huy'
+);
+
+insert('groups',$data);
 $module=_MODULES;
 $action=_ACTION;
 
@@ -25,3 +33,4 @@ require_once $path;
 }else{
    require_once './modules/errors/500.php';
 }
+
